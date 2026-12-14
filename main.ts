@@ -10,11 +10,17 @@ if (!line) {
 if ([...line].length > 200) {
   throw new Error(`Entry is ${[...line].length} characters; the limit is 200.`);
 }
-if (/[\n\r]/.test(line)) {
-  throw new Error("Entry must be a single line with no newline characters.");
+if (/[\n\r\t]/.test(line)) {
+  throw new Error("Entry must be a single line with no newline or tab characters.");
 }
 if (line !== line.trim()) {
   throw new Error("Entry must not have leading or trailing spaces.");
+}
+if (/ {2,}/.test(line)) {
+  throw new Error("Entry must not contain double spaces.");
+}
+if (!/[.!?]$/.test(line)) {
+  throw new Error("Entry must end with terminal punctuation.");
 }
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "./out";
